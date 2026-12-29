@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-charcoal antialiased;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-white;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-gold px-6 py-3.5 font-bold text-charcoal transition-colors hover:bg-gold-deep;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-md border-2 border-gold bg-white px-6 py-3.5 font-bold text-charcoal transition-colors hover:bg-gold-soft;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center rounded-md border-2 border-white/30 px-6 py-3.5 font-bold text-white transition-colors hover:border-gold hover:text-gold;
+  }
+  .eyebrow {
+    @apply text-sm font-bold uppercase tracking-wideish text-gold-deep;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+}
+
+/* Stretch-film motif: fine gold bands, like a layer of wrap */
+.film-bands {
+  background-image: repeating-linear-gradient(
+    115deg,
+    transparent 0px,
+    transparent 38px,
+    rgba(200, 150, 46, 0.16) 38px,
+    rgba(200, 150, 46, 0.16) 40px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
