@@ -59,8 +59,9 @@ export default function HomePage() {
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal via-charcoal/90 to-charcoal/60" />
         <div className="film-bands absolute inset-0 -z-10" aria-hidden="true" />
+        <div className="hero-light-sweep absolute inset-0 -z-10" aria-hidden="true" />
 
-        <div className="container-x grid items-center gap-8 py-10 sm:gap-12 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:py-28">
+        <div className="container-x grid items-center gap-8 py-10 sm:gap-12 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:pb-28 lg:pt-12">
           <div>
             <p className="eyebrow text-gold">Direct manufacturer export to UK &amp; Europe</p>
             <h1 className="mt-3 text-3xl font-black leading-[1.05] tracking-tight sm:mt-5 sm:text-5xl lg:text-6xl">
