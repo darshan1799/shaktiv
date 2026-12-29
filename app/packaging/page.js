@@ -26,27 +26,27 @@ export default function PackagingPage() {
   return (
     <>
       <section className="bg-charcoal text-white">
-        <div className="container-x py-24 lg:py-32">
+        <div className="container-x py-16 sm:py-20 lg:py-32">
           <p className="eyebrow text-gold">Export packaging</p>
-          <h1 className="mt-5 max-w-3xl text-4xl font-black leading-tight tracking-tight sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl text-3xl font-black leading-tight tracking-tight sm:mt-5 sm:text-5xl">
             UK warehouse-ready packaging, from our factory to your dock
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-white/75">
+          <p className="mt-5 max-w-2xl text-lg text-white/75 sm:mt-6">
             Every load is packed to survive a long sea journey and to be handled by forklift on arrival.
           </p>
         </div>
       </section>
 
-      <section className="container-x py-20 lg:py-24">
-        <div className="grid gap-6 md:grid-cols-3">
-          <ImageSlot src="/images/cartons.jpg" alt="Rolls packed in export cartons with end-caps" className="aspect-[3/4] rounded-xl" />
-          <ImageSlot src="/images/ispm-pallet.jpg" alt="Cartons stretch-wrapped on an ISPM-15 pallet" className="aspect-[3/4] rounded-xl" />
-          <ImageSlot src="/images/container-load.jpg" alt="Palletized stock loaded in a 40 foot container" className="aspect-[3/4] rounded-xl" />
+      <section className="container-x py-14 lg:py-24">
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
+          <ImageSlot src="/images/cartons.jpg" alt="Rolls packed in export cartons with end-caps" className="aspect-[4/3] rounded-xl md:aspect-[3/4]" />
+          <ImageSlot src="/images/ispm-pallet.jpg" alt="Cartons stretch-wrapped on an ISPM-15 pallet" className="aspect-[4/3] rounded-xl md:aspect-[3/4]" />
+          <ImageSlot src="/images/container-load.jpg" alt="Palletized stock loaded in a 40 foot container" className="aspect-[4/3] rounded-xl md:aspect-[3/4]" />
         </div>
       </section>
 
-      <section className="bg-white py-20 lg:py-24">
-        <div className="container-x grid gap-16 lg:grid-cols-[1fr_1.1fr]">
+      <section className="bg-white py-14 lg:py-24">
+        <div className="container-x grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <SectionHeading title="How every load is built" />
           <ol className="divide-y divide-charcoal/10 border-y border-charcoal/10">
             {points.map((p) => (
@@ -59,10 +59,10 @@ export default function PackagingPage() {
         </div>
       </section>
 
-      <section className="container-x py-20 text-center">
-        <h2 className="text-3xl font-black tracking-tight">Planning a container for Felixstowe or London Gateway?</h2>
+      <section className="container-x py-14 text-center lg:py-20">
+        <h2 className="text-2xl font-black tracking-tight sm:text-3xl">Planning a container for Felixstowe or London Gateway?</h2>
         <p className="mx-auto mt-4 max-w-xl text-charcoal/70">Tell us your roll sizes and quantities, and we will return a CIF UK quote.</p>
-        <Link href="/contact?intent=quote" className="btn-primary mt-8">Get CIF UK quote</Link>
+        <Link href="/contact?intent=quote" className="btn-primary mt-6 sm:mt-8">Get CIF UK quote</Link>
       </section>
     </>
   );

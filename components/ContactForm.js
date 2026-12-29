@@ -40,8 +40,8 @@ export default function ContactForm({ defaultIntent = 'sample' }) {
   };
 
   return (
-    <form onSubmit={onSubmit} className="rounded-xl bg-white p-8 ring-1 ring-charcoal/10 sm:p-10" noValidate={false}>
-      <div className="grid gap-6 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="rounded-xl bg-white p-5 ring-1 ring-charcoal/10 sm:p-8 lg:p-10" noValidate={false}>
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
         <label className="block text-sm font-bold">
           Full name
           <input required name="name" value={form.name} onChange={update} className={field} autoComplete="name" />
@@ -60,7 +60,7 @@ export default function ContactForm({ defaultIntent = 'sample' }) {
         </label>
       </div>
 
-      <label className="mt-6 block text-sm font-bold">
+      <label className="mt-5 block text-sm font-bold sm:mt-6">
         I want to&hellip;
         <select name="intent" value={form.intent} onChange={update} className={field}>
           {intents.map((i) => (
@@ -69,7 +69,7 @@ export default function ContactForm({ defaultIntent = 'sample' }) {
         </select>
       </label>
 
-      <label className="mt-6 block text-sm font-bold">
+      <label className="mt-5 block text-sm font-bold sm:mt-6">
         Message / specs
         <textarea
           name="message"
@@ -81,7 +81,7 @@ export default function ContactForm({ defaultIntent = 'sample' }) {
         />
       </label>
 
-      <button type="submit" className="btn-primary mt-8 w-full">Send inquiry</button>
+      <button type="submit" className="btn-primary mt-6 w-full sm:mt-8">Send inquiry</button>
       <p className="mt-4 text-center text-sm text-charcoal/60">
         This opens your email app with the details filled in. For faster replies, use WhatsApp on {site.phoneUK}.
       </p>

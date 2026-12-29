@@ -11,12 +11,12 @@ export default async function ContactPage({ searchParams }) {
   const intent = params?.intent === 'quote' ? 'quote' : 'sample';
 
   return (
-    <section className="container-x grid gap-16 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:py-28">
+    <section className="container-x grid gap-8 py-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:py-28">
       <div>
         <p className="eyebrow">Contact</p>
-        <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">Talk to our UK sales team</h1>
+        <h1 className="mt-3 text-3xl font-black tracking-tight sm:mt-4 sm:text-5xl">Talk to our UK sales team</h1>
 
-        <div className="mt-12 space-y-10">
+        <div className="mt-8 space-y-6 sm:mt-12 sm:space-y-10">
           <div>
             <h2 className="text-sm font-bold uppercase tracking-wideish text-gold-deep">UK sales &amp; inquiries (London)</h2>
             <p className="mt-3 text-lg">

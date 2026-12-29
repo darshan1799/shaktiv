@@ -60,19 +60,19 @@ export default function HomePage() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal via-charcoal/90 to-charcoal/60" />
         <div className="film-bands absolute inset-0 -z-10" aria-hidden="true" />
 
-        <div className="container-x grid items-center gap-12 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:py-28">
+        <div className="container-x grid items-center gap-8 py-10 sm:gap-12 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:py-28">
           <div>
             <p className="eyebrow text-gold">Direct manufacturer export to UK &amp; Europe</p>
-            <h1 className="mt-5 text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="mt-3 text-3xl font-black leading-[1.05] tracking-tight sm:mt-5 sm:text-5xl lg:text-6xl">
               High-performance cast LLDPE stretch film for UK distribution
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/75 sm:mt-6">
               Crystal-clear, puncture-resistant hand and machine pallet wrap engineered for UK wholesalers, 3PL warehouses,
               and FMCG manufacturers. Delivered in 20 MT container loads on certified ISPM-15 pallets.
             </p>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Link href="/contact?intent=quote" className="btn-primary">Request CIF UK Quote</Link>
-              <Link href="/contact?intent=sample" className="btn-dark">Request Free Sample Kit</Link>
+            <div className="mt-4 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:gap-4">
+              <Link href="/contact?intent=quote" className="btn-primary h-14 w-full whitespace-nowrap sm:w-auto">Request CIF UK Quote</Link>
+              <Link href="/contact?intent=sample" className="btn-dark h-14 w-full whitespace-nowrap sm:w-auto">Request Free Sample Kit</Link>
             </div>
           </div>
 
@@ -101,19 +101,19 @@ export default function HomePage() {
       </section>
 
       {/* Core products */}
-      <section className="py-20 lg:py-28" aria-labelledby="products-heading">
+      <section className="py-14 lg:py-28" aria-labelledby="products-heading">
         <div className="container-x">
           <SectionHeading
             id="products-heading"
             title="Two grades. One standard of clarity and strength."
             intro="Choose hand film for manual wrapping or machine film for automatic wrappers. Both are 100% virgin cast LLDPE."
           />
-          <div className="mt-14 grid gap-8 md:grid-cols-2">
+          <div className="mt-10 grid gap-6 sm:mt-14 sm:gap-8 md:grid-cols-2">
             {products.map((p) => (
               <article key={p.title} className="flex flex-col overflow-hidden rounded-xl bg-white ring-1 ring-charcoal/10">
                 <ImageSlot src={p.image} alt={p.alt} className="aspect-[16/10]" />
-                <div className="flex flex-1 flex-col p-8">
-                  <h3 className="text-2xl font-black tracking-tight">{p.title}</h3>
+                <div className="flex flex-1 flex-col p-6 sm:p-8">
+                  <h3 className="text-xl font-black tracking-tight sm:text-2xl">{p.title}</h3>
                   <p className="mt-3 flex-1 leading-relaxed text-charcoal/70">{p.text}</p>
                   <Link href={p.href} className="mt-6 inline-block w-fit border-b-2 border-gold pb-0.5 font-bold text-charcoal hover:text-gold-deep">
                     {p.linkLabel}
@@ -126,10 +126,10 @@ export default function HomePage() {
       </section>
 
       {/* Why partner */}
-      <section className="bg-white py-20 lg:py-28" aria-labelledby="why-heading">
+      <section className="bg-white py-14 lg:py-28" aria-labelledby="why-heading">
         <div className="container-x">
           <SectionHeading id="why-heading" title="Why partner with SHAKTIV OVERSEAS?" />
-          <div className="mt-14 grid gap-12 md:grid-cols-3">
+          <div className="mt-10 grid gap-8 sm:mt-14 md:grid-cols-3 md:gap-12">
             {reasons.map((r) => (
               <div key={r.title} className="border-t-2 border-gold pt-8">
                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C8962E" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -144,8 +144,8 @@ export default function HomePage() {
       </section>
 
       {/* Closing call to action */}
-      <section className="bg-charcoal py-16 text-white">
-        <div className="container-x flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+      <section className="bg-charcoal py-12 text-white sm:py-16">
+        <div className="container-x flex flex-col items-start justify-between gap-6 md:flex-row md:items-center md:gap-8">
           <div>
             <h2 className="text-3xl font-black tracking-tight sm:text-4xl">Test it on your line before you commit.</h2>
             <p className="mt-3 max-w-xl text-white/70">

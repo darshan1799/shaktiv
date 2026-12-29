@@ -12,9 +12,9 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-charcoal/10 bg-white/95 backdrop-blur">
-      <div className="container-x flex h-20 items-center justify-between gap-6">
+      <div className="container-x flex h-16 items-center justify-between gap-6 lg:h-20">
         <Link href="/" aria-label="SHAKTIV OVERSEAS home" className="flex shrink-0 items-center">
-          <Image src="/logo.png" alt="SHAKTIV OVERSEAS" width={1159} height={845} className="h-14 w-auto" priority />
+          <Image src="/logo.png" alt="SHAKTIV OVERSEAS" width={1159} height={845} className="h-12 w-auto lg:h-14" priority />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
