@@ -16,16 +16,16 @@ const products = [
     text: 'Effortless, low-noise unwind with superior one-sided cling for fast manual pallet wrapping. Available in 400mm (16") and 500mm (20") widths with 50mm (2") cores.',
     href: '/products#hand',
     linkLabel: 'View hand film specs',
-    image: '/images/hand-film.jpg',
-    alt: 'Close-up of clear stretch film hand rolls with 50mm cardboard cores',
+    image: '/images/hand-stretch.jpg',
+    alt: 'Rows of clear hand stretch film rolls with cardboard cores',
   },
   {
     title: 'Machine Cast Stretch Film',
     text: 'High-yield power pre-stretch film (210%+ elongation) built for high-speed semi-automatic and automatic pallet wrappers. High puncture resistance and 99.2% optical clarity.',
     href: '/products#machine',
     linkLabel: 'View machine film specs',
-    image: '/images/machine-film.jpg',
-    alt: 'Large machine stretch film roll on a pallet wrapper with a 76mm core',
+    image: '/images/machine-rolls.jpg',
+    alt: 'Clear machine stretch film rolls on a warehouse floor',
   },
 ];
 
@@ -53,8 +53,8 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-charcoal text-white">
         <ImageSlot
-          src="/images/hero-warehouse.jpg"
-          alt="Pallets wrapped in clear stretch film inside a modern warehouse"
+          src="/images/film-production.jpg"
+          alt="Stretch film winding onto a large roll on the production line"
           className="absolute inset-0 -z-20 opacity-40"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal via-charcoal/90 to-charcoal/60" />
@@ -80,9 +80,9 @@ export default function HomePage() {
           <div className="relative hidden lg:block">
             <div className="absolute -inset-4 rounded-2xl border border-gold/30" aria-hidden="true" />
             <ImageSlot
-              src="/images/hero-pallet.jpg"
-              alt="Clear stretch-wrapped pallet"
-              className="aspect-[4/5] rounded-xl"
+              src="/images/machine-stretch.webp"
+              alt="A pallet wrapper applying clear stretch film to stacked cartons"
+              className="aspect-square rounded-xl"
             />
           </div>
         </div>

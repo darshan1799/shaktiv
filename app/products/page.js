@@ -21,15 +21,15 @@ const grades = [
   {
     id: 'hand',
     title: 'Hand grade stretch film',
-    image: '/images/hand-film.jpg',
-    alt: 'Hand stretch film rolls with 50mm cores',
+    image: '/images/hand-stretch.jpg',
+    alt: 'Rows of clear hand stretch film rolls with cardboard cores',
     text: 'Low-noise, smooth unwind with one-sided cling for fast manual pallet wrapping and small-to-medium warehouse operations.',
   },
   {
     id: 'machine',
     title: 'Machine grade stretch film',
-    image: '/images/machine-film.jpg',
-    alt: 'Machine stretch film roll with 76mm core on a wrapper',
+    image: '/images/machine-stretch.webp',
+    alt: 'A pallet wrapper applying clear stretch film to stacked cartons',
     text: 'High-yield pre-stretch film for semi-automatic and automatic pallet wrappers, with high puncture resistance.',
   },
 ];
@@ -38,7 +38,7 @@ export default function ProductsPage() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-charcoal text-white">
-        <ImageSlot src="/images/rolls-lineup.jpg" alt="Mini bundling rolls, hand rolls and jumbo machine rolls together" className="absolute inset-0 -z-20 opacity-35" />
+        <ImageSlot src="/images/machine-rolls.jpg" alt="Clear stretch film rolls on a warehouse floor" className="absolute inset-0 -z-20 opacity-35" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/60 to-charcoal" />
         <div className="container-x py-16 sm:py-20 lg:py-32">
           <p className="eyebrow text-gold">Products &amp; specifications</p>
@@ -101,6 +101,22 @@ export default function ProductsPage() {
                 <Link href="/contact?intent=sample" className="btn-outline mt-6 sm:mt-8">Order a free sample kit</Link>
               </div>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="container-x py-14 lg:py-24" aria-labelledby="other-films">
+        <SectionHeading id="other-films" title="More film options" />
+        <div className="mt-8 grid gap-6 sm:grid-cols-3">
+          {[
+            ['Coloured stretch film', 'coloured-stretch-film.jpg', 'Red, black, yellow and blue stretch film rolls'],
+            ['Extended core stretch film', 'extended-core.png', 'Clear film rolls with extended cardboard cores'],
+            ['Cling film', 'cling-film.jpg', 'Cling film being stretched over a plate of vegetables'],
+          ].map(([title, file, alt]) => (
+            <figure key={file} className="overflow-hidden rounded-xl bg-white ring-1 ring-charcoal/10">
+              <img src={`/images/${file}`} alt={alt} loading="lazy" className="aspect-[3/2] w-full object-contain" />
+              <figcaption className="p-5 text-lg font-bold">{title}</figcaption>
+            </figure>
           ))}
         </div>
       </section>
