@@ -4,13 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        charcoal: '#111827',
+        charcoal: 'rgb(var(--ink) / <alpha-value>)',
         gold: {
-          DEFAULT: '#C8962E',
+          DEFAULT: '#d6b479',
           deep: '#A87A1E',
           soft: '#F3E7CC',
         },
-        paper: '#F9FAFB',
+        paper: 'rgb(var(--page) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['var(--font-archivo)', 'system-ui', 'sans-serif'],

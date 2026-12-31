@@ -39,7 +39,7 @@ export default function ProductsPage() {
     <>
       <section className="relative isolate overflow-hidden bg-charcoal text-white">
         <ImageSlot src="/images/machine-rolls.jpg" alt="Clear stretch film rolls on a warehouse floor" className="absolute inset-0 -z-20 opacity-35" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/60 to-charcoal" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#10291c]/60 to-[#10291c]" />
         <div className="container-x py-16 sm:py-20 lg:py-32">
           <p className="eyebrow text-gold">Products &amp; specifications</p>
           <h1 className="mt-4 max-w-3xl text-3xl font-black leading-tight tracking-tight sm:mt-5 sm:text-5xl">
@@ -105,7 +105,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className="container-x py-14 lg:py-24" aria-labelledby="other-films">
+      <section id="options" className="container-x py-14 lg:py-24" aria-labelledby="other-films">
         <SectionHeading id="other-films" title="More film options" />
         <div className="mt-8 grid gap-6 sm:grid-cols-3">
           {[
@@ -114,7 +114,7 @@ export default function ProductsPage() {
             ['Cling film', 'cling-film.jpg', 'Cling film being stretched over a plate of vegetables'],
           ].map(([title, file, alt]) => (
             <figure key={file} className="overflow-hidden rounded-xl bg-white ring-1 ring-charcoal/10">
-              <img src={`/images/${file}`} alt={alt} loading="lazy" className="aspect-[3/2] w-full object-contain" />
+              <img src={`/images/${file}`} alt={alt} loading="lazy" className="aspect-[3/2] w-full bg-white object-contain" />
               <figcaption className="p-5 text-lg font-bold">{title}</figcaption>
             </figure>
           ))}

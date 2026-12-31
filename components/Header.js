@@ -1,87 +1,79 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
-import { navLinks } from '@/lib/site';
+import { useEffect, useState } from 'react';
+import { navLinks, site } from '@/lib/site';
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [light, setLight] = useState(false);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    try { setLight(localStorage.getItem('theme') === 'light'); } catch {}
+    const onScroll = () => setCompact(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('light', light);
+  }, [light]);
+
+  useEffect(() => {
+    setOpen(false);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('entered');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { rootMargin: '0px 0px -4%' });
+    const items = document.querySelectorAll('main [data-reveal], main > section:not(.hero):not(.process) > .container-x, main > section.container-x > *');
+    items.forEach(item => {
+      item.classList.add('reveal');
+      observer.observe(item);
+    });
+    return () => observer.disconnect();
+  }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-charcoal/10 bg-white/95 backdrop-blur">
-      <div className="container-x flex h-16 items-center justify-between gap-6 lg:h-20">
-        <Link href="/" aria-label="SHAKTIV OVERSEAS home" className="flex shrink-0 items-center">
-          <Image src="/logo.png" alt="SHAKTIV OVERSEAS" width={1159} height={845} className="h-12 w-auto lg:h-14" priority />
-        </Link>
-
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
-            {navLinks.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    aria-current={active ? 'page' : undefined}
-                    className={`border-b-2 pb-1 text-[15px] font-semibold transition-colors ${
-                      active ? 'border-gold text-charcoal' : 'border-transparent text-charcoal/70 hover:text-charcoal'
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        <div className="hidden items-center gap-3 xl:flex">
-          <Link href="/contact?intent=sample" className="btn-outline whitespace-nowrap px-4 py-2.5 text-sm">
-            Order Free Sample Kit
+    <>
+      <header className={`mast ${compact || open || pathname !== '/' ? 'solid' : ''}`}
+        onKeyDown={e => { if (e.key === 'Escape') setOpen(false); }}>
+        <div className="container-x flex items-center justify-between gap-4">
+          <Link href="/" className="brand" onClick={() => setOpen(false)}>
+            <span className="emblem" /> <span>Shaktiv<small>Overseas</small></span>
           </Link>
-          <Link href="/contact?intent=quote" className="btn-primary whitespace-nowrap px-4 py-2.5 text-sm">
-            Get CIF UK Quote
-          </Link>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setOpen(!open)}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          className="rounded-md border border-charcoal/20 p-2.5 lg:hidden"
-        >
-          <span className="sr-only">Toggle menu</span>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-          </svg>
-        </button>
-      </div>
-
-      {open && (
-        <div id="mobile-nav" className="border-t border-charcoal/10 bg-white lg:hidden">
-          <ul className="container-x flex flex-col py-4">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} onClick={() => setOpen(false)} className="block py-3 font-semibold text-charcoal">
-                  {link.label}
-                </Link>
-              </li>
+          <nav aria-label="Main" id="navigation" className={open ? 'expanded' : ''}>
+            {navLinks.map(({ href, label }) => (
+              <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}
+                onClick={() => setOpen(false)}>{label}</Link>
             ))}
-          </ul>
-          <div className="container-x grid gap-3 pb-6 sm:grid-cols-2">
-            <Link href="/contact?intent=sample" onClick={() => setOpen(false)} className="btn-outline">
-              Order Free Sample Kit
-            </Link>
-            <Link href="/contact?intent=quote" onClick={() => setOpen(false)} className="btn-primary">
-              Get CIF UK Quote
-            </Link>
+            <Link href="/contact?intent=sample" onClick={() => setOpen(false)} className="lg:hidden">Free sample kit</Link>
+          </nav>
+          <div className="flex items-center gap-3">
+            <button className="round" aria-label="Light theme" aria-pressed={light} onClick={() => {
+              setLight(!light);
+              try { localStorage.setItem('theme', light ? 'dark' : 'light'); } catch {}
+            }}>{light ? '☾' : '☼'}</button>
+            <Link className="btn-primary hidden sm:inline-flex" href="/contact?intent=quote" onClick={() => setOpen(false)}>Get a quote →</Link>
+            <button className="round lg:hidden" aria-label="Toggle menu" aria-expanded={open} aria-controls="navigation"
+              onClick={() => setOpen(!open)}>{open ? '×' : '☰'}</button>
           </div>
         </div>
-      )}
-    </header>
+      </header>
+      <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" className="whatsapp" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" width="27" fill="none" stroke="currentColor" strokeWidth="1.7">
+          <path d="M4 17a9 9 0 1 1 3 3l-5 1z"/>
+          <path fill="currentColor" stroke="none" d="M8 7q1-1 2 1l1 2-1.4 1.4q1 2 3.7 3l1.2-1.5 2.9 1.4q.6 3-3 2.8-6-2-7-7Q7 8 8 7"/>
+        </svg>
+      </a>
+    </>
   );
 }
